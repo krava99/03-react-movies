@@ -7,8 +7,8 @@ const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
 export interface MovieList {
   page: number;
   results: Movie[];
-  totalPages: number;
-  totalResults: number;
+  total_pages: number;
+  total_results: number;
 }
 
 export const fetchMovies = async (query: string): Promise<Movie[]> => {
