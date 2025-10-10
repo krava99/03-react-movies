@@ -8,9 +8,4 @@ export interface Movie {
   vote_average: number;
 }
 
-export interface MovieList {
-  page: number;
-  results: Movie[];
-  totalPages: number;
-  totalResults: number;
-}
+

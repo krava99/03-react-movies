@@ -46,15 +46,15 @@ export const MovieModal = ({ movie, onClose }: MovieModalProps) => {
         >
           &times;
         </button>
-        <img src={imageUrl} alt="movie_title" className={css.image} />
+        <img src={imageUrl} alt={movie.title} className={css.image} />
         <div className={css.content}>
-          <h2>movie_title</h2>
-          <p>movie_overview</p>
+          <h2>{movie.title}</h2>
+          <p>{movie.overview}</p>
           <p>
-            <strong>Release Date:</strong> movie_release_date
+            <strong>Release Date:</strong> {movie.release_date}
           </p>
           <p>
-            <strong>Rating:</strong> movie_vote_average/10
+            <strong>Rating:</strong> {movie.vote_average} / 10
           </p>
         </div>
       </div>

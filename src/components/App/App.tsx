@@ -9,16 +9,15 @@ import { Toaster, toast } from "react-hot-toast";
 import type { Movie } from "../../types/movie";
 
 export const App = () => {
-  const [films, setFilms] = useState<Movie[]>([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
-  const handleInputSubmit = async (formData: FormData) => {
-    const query = formData.get("query")?.toString().trim();
+  const handleInputSubmit = async (query: string) => {
     if (!query) return;
 
-    setFilms([]);
+    setMovies([]);
     setError(null);
     setIsLoading(true);
 
@@ -29,7 +28,7 @@ export const App = () => {
         toast("No movies found for your request.");
       }
 
-      setFilms(res);
+      setMovies(res);
     } catch (err) {
       console.error(err);
       setError("There was an error, please try again...");
@@ -43,9 +42,9 @@ export const App = () => {
       <SearchBar onSubmit={handleInputSubmit} />
       {isLoading && <Loader />}
       {error && <ErrorMessage message={error} />}
-      {!isLoading && !error && films.length > 0 && (
+      {!isLoading && !error && movies.length > 0 && (
         <MovieGrid
-          films={films}
+          movies={movies}
           onSelect={(movie) => setSelectedMovie(movie)}
         />
       )}
